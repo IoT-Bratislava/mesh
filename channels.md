@@ -12,6 +12,8 @@ Keďže sme prepojení s Maďarskom a Rakúskom, Public kanál je medzinárodný
 | [#hungary](meshcore://channel/add?name=%23hungary&secret=d2ad7e4009b727fb4ee5c1ff51694e5e&region_scope=hu) | `hu` | Maďarský národný Hashtag kanál |
 | [#austria](meshcore://channel/add?name=%23austria&secret=faaa5ef01081222e319a8205357321f4&region_scope=at) | `at` | Rakúsky národný Hashtag kanál |
 | [#alerts](meshcore://channel/add?name=%23alerts&secret=b8212240d8b433b54db46906738e2094) |  | Výstrahy počasia, búrkový radar, radiácia, zemetrasenia |
+| [#cs](meshcore://channel/add?name=%23cs&secret=e9116f8b7393ce25f753b8073b105a98&region_scope=cs) | `cs` | Česko-Slovenský kanál. [Viac info](https://mesh.om3kff.sk/region_cs.html) |
+| [#hamradio](meshcore://channel/add?name=%23hamradio&secret=83c8b01997654265938da8765cbc7db9) |  | Kanál pre rádioamatérov |
 
 ## Regionálne
 Vrámci slovenského MeshCore máme zopár regionálnych kanálov.
