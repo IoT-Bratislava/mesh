@@ -23,7 +23,11 @@ Odporúčame pozrieť aj [Nastavenia kanálov](./channels.md)
 ## Repeatre / Opakovače
 Vačšinu nastavení si môžete zmeniť hneď po naflashovaní repeatra cez USB na [https://config.meshcore.io](https://config.meshcore.io), alebo neskôr po prihlásení k opakovaču pomocou companiona cez aplikáciu.
 1. Je vhodné nechať `Flood Advert Interval` na `47h`, aby sme znížili zaťaženie siete veľkými redundantnými packetmi.
+  * Príkazový riadok: `set flood.advert.interval 47`
+
 2. Rovnako je dobré nechať `Zero-hop Advert Interval` na `0`, kedže reálne využitie má len pri susedoch a tí sa dajú vyžiadať manuálne, keď to potrebujeme.
+  * Príkazový riadok: `set advert.interval 0`
+
 3. Vyplnením `Owner Info` dáme možnosť ostatným kontaktovať majiteľa repeatra a tak možnosť spoločne koordinovať zmeny v sieti.
    Príklad:
    ```
@@ -32,8 +36,12 @@ Vačšinu nastavení si môžete zmeniť hneď po naflashovaní repeatra cez USB
    Part of EmpireMesh
    https://mesh.om3kff.sk/
    ```
+  * Príkazový riadok: `set owner.info vas@email`, znak `|` je interpretovaný ako znak nového riadku
+
 4. Odporúčané je tiež **nechať nevyplnené** `guest` heslo, aby sme mali prístup ku štatistikám, `Neighbours` a `Owner Info`
+  * Príkazový riadok: `set guest.password ` (nezabudnite nechat medzeru po `guest.password`)
 5. v `Show advanced settings` odporúčame nastavit `Loop detection` na `Minimal`, `Path hash mode` na `2 byte (1)` a zvoliť `Multi ACKs`.
+  * Príkazový riadok: `set loop.detect minimal`
 
 ### Meno repeatra
 
@@ -42,6 +50,7 @@ V Slovenskom meshi máme jednoduché názvoslovie pre všetky repeatre:
 Pre referenciu môžete pozrieť aj [zoznam skratiek okresov](https://lstn.juls.savba.sk/minfo/skratky-okresy).
 
 Príklad: `SK-SC-Nova-Dedinka` alebo `SK-BS-Sitno`
+* Príkazový riadok: `set name SK-XX-Xxxxx`
 
 Všetkým repeatrom prosím uvedte približnú polohu, aby sa dali jednoducho používať nástroje ako Neighbours alebo Map trace.
 
@@ -61,17 +70,14 @@ Tu je príklad nastavenia regiónov na jednom z repeatrov:
 Pozor: Je dôležité, aby bol povolený aj Global(`*`) región, v opačnom prípade prestane repeater preposielať neregionálnu flood prevádzku ako adverty, flood management a flood privátne správy. Od verzie 1.15.0 sa ale dá nastavit vychodzí región, ktory vie pracovať aj so zakázaným globalom(`*`).
 Kanálu `#slovakia` sa odporúča nastavenie regiónu `sk`, keďže vačšina repeatrov má už regióny nakonfigurované, tak isto má zmysel nastavit lokálny okresný región kanálom ako `#martin` (sk-mt), `#kosice` (sk-ke), `#bratislava` (sk-ba), atď..
 
-### Kolízie ID
-
-Pri prvom štarte repeatra sa často stane, že sa vygeneruje ID(prvý bajt) verejného kľúča, ktorý sa už v sieti používa. Routing bude ďalej fungovať, avšak sťaží to presnú identifikáciu cesty, preto sa odporúča upraviť kľúč, aby používal voľné ID.
-Tu je jednoduchý návod ako odstrániť ID kolíziu. Na zmenu ID na repeatri je potrebný aspoň firmware vo verzii 1.12.0:
-
-1. Na [EmpireMesh stránke pre ID kolízie](https://map.meshcore.hu/#/analytics) (zalozka Hash Issues) je vidno všetky voľné ID čiernou farbou - jedno si vyberte.
-2. Po prihlásení na repeater cez MeshCore App choďte do `Settings` > `Change Identity Key`.
-3. Kliknite na `Choose prefix` a zadajte voľné ID z prvého kroku a dajte `OK`.
-4. Odzálohujte si nový verejný a súkromný kľúč, keby ho v budúcnosti trebalo obnoviť.
-5. Potvrďte novo vygenerovaný kľúč vpravo hore cez tlačidlo `✔`.
-6. Repeater sa reštartuje a pošle advert s novým kľúčom - kontakt so starým kľúčom je možné zmazať.
+Príkazový riadok:
+```
+region put cs
+region put sk
+region put sk-ba
+region put sk-zapad
+region save
+```
 
 ## Aktualizácie firmware cez Bluetooth/Wifi
 
@@ -140,3 +146,16 @@ Sú to:
     <td>App: Neighbours</td>
   </tr>
 </table>
+
+## Ostatné
+### Kolízie ID
+
+Pri prvom štarte repeatra sa často stane, že sa vygeneruje ID verejného kľúča, ktorý sa už v sieti používa. Routing bude ďalej fungovať, avšak sťaží to presnú identifikáciu cesty, preto sa odporúča upraviť kľúč, aby používal voľné ID.
+Tu je jednoduchý návod ako odstrániť ID kolíziu. Na zmenu ID na repeatri je potrebný aspoň firmware vo verzii 1.12.0:
+
+1. Na [EmpireMesh stránke pre ID kolízie](https://map.meshcore.hu/#/analytics) (zalozka Hash Issues) je vidno všetky voľné ID čiernou farbou - jedno si vyberte.
+2. Po prihlásení na repeater cez MeshCore App choďte do `Settings` > `Change Identity Key`.
+3. Kliknite na `Choose prefix` a zadajte voľné ID z prvého kroku a dajte `OK`.
+4. Odzálohujte si nový verejný a súkromný kľúč, keby ho v budúcnosti trebalo obnoviť.
+5. Potvrďte novo vygenerovaný kľúč vpravo hore cez tlačidlo `✔`.
+6. Repeater sa reštartuje a pošle advert s novým kľúčom - kontakt so starým kľúčom je možné zmazať.
