@@ -74,9 +74,9 @@ Zlyhanie pri aktualizácii nie je problém, môžete ju kedykoľvek zopakovať.
 
 ## Krok 3: Výmena bootloadera na repeatri (cez Bluetooth, OTAFIX)
 
-1. Zo stránky [vydaní gdfu-bootloader](https://github.com/jbrazio/gdfu-bootloader/releases)
-   stiahnite `.zip` balík pre svoju dosku a pásmo **868**, s **`_s140_<verzia SoftDevice>.zip`** na konci, napr.
-   `wiscore_rak4631_board_repeater-<verzia>_868_s140_6.1.1.zip`.
+1. Zo stránky [vydaní gdfu-bootloader](https://github.com/recrof/gdfu-bootloader/releases)
+   stiahnite `.zip` balík pre svoju dosku, s **`_s140_<verzia SoftDevice>.zip`** na konci, napr.
+   `sensecap_solar_p1_repeater-<verzia>-22dBm_868_s140_7.3.0.zip`.
    Verzia SoftDevice v názve závisí od dosky.
    - Doska musí presne sedieť (RAK4631 = `wiscore_rak4631_board`, RAK3401 = `wiscore_rak3401`,
      Xiao = `xiao_nrf52840_ble`, Solar P1 = `sensecap_solar_p1`, T114 = `heltec_t114`,
