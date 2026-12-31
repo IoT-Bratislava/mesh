@@ -35,7 +35,8 @@ Tento návod preto rovno prechádza na ZephCore (krok 3).
 - Repeater s **OTAFIX 2.1 alebo novším**. Overenie na diaľku: v aplikácii MeshCore
   sa prihláste na repeater a v záložke `Command Line` pošlite `get bootloader.ver`;
   odpoveď má obsahovať OTAFIX a verziu.
-- **Companion** s OTAFIX bootloaderom, pre ktorý existuje GDFU Companion bootloader:
+- **Companion** pripojiteľný cez USB, pre ktorý existuje GDFU Companion bootloader
+  (OTAFIX na companione netreba, nahráva sa cez USB):
 
   | companion | súbor (`<doska>_companion-<verzia>_…`) |
   |---|---|
@@ -54,7 +55,8 @@ Tento návod preto rovno prechádza na ZephCore (krok 3).
 - Aplikáciu **GDFU**:
   [Android (Google Play)](https://play.google.com/store/apps/details?id=pt.meshcore.gdfu),
   [iPhone (App Store)](https://apps.apple.com/app/gfsk-dfu-firmware-updater/id6837293282).
-- Flasher **https://zephcore-sk.meshcore.dev**: po výbere dosky odtiaľ všetko potrebné nahráte cez USB (**Nahrať!** ▾)
+- Flasher [zephcore-sk.meshcore.dev](https://zephcore-sk.meshcore.dev): po výbere dosky odtiaľ všetko potrebné nahráte cez USB (najprv **Vstúpiť do režimu DFU**,
+  potom **Nahrať!** ▾)
   alebo stiahnete (**Stiahnuť** ▾). V ponuke sú sekcie **ZephCore firmware**,
   **MeshCore to ZephCore migration** (MCtoZC), **OTAFIX bootloader** a **GDFU Slovakia bootloader**.
   Flasher ponúka súbory iba pre vybranú dosku, takže správnu verziu MCtoZC (v6/v7)
@@ -66,15 +68,13 @@ kým mu ju nahráte cez GDFU. Bez funkčného companionu by ste museli ísť k r
 
 ## Krok 1: GDFU Companion bootloader na companion
 
-1. Companion pripojte cez USB, otvorte **https://zephcore-sk.meshcore.dev** a vyberte svoj companion.
+1. Companion pripojte cez USB, otvorte [zephcore-sk.meshcore.dev](https://zephcore-sk.meshcore.dev) a vyberte svoj companion.
    V ponuke pri **Nahrať!** ▾ zvoľte zo sekcie **GDFU Slovakia bootloader** súbor
-   `<doska>_companion-…_s140_….zip` a stlačte **Nahrať!**.
-   (Alebo ho stiahnite cez **Stiahnuť** ▾ a nahrajte ako pri bežnej OTA aktualizácii:
-   `start ota` / aplikácia nRF DFU, zariadenie `XXXXX_OTA`, `Upload`.)
+   `<doska>_companion-…_s140_….zip`, stlačte **Vstúpiť do režimu DFU** a potom **Nahrať!**.
 2. Výmena bootloadera **zmaže firmvér companionu**. Potom nahrajte
-   zo sekcie **ZephCore firmware** súbor `<doska>-companion-….zip` (do USB DFU sa companion
-   dostane aj dvojitým stlačením RESET). Ak chcete ostať na MeshCore, nahrajte ho
-   z **https://flasher.meshcore.dev**.
+   zo sekcie **ZephCore firmware** súbor `<doska>-companion-….zip` (opäť cez
+   **Vstúpiť do režimu DFU**, prípadne dvojitým stlačením RESET). Ak chcete ostať na MeshCore, nahrajte ho
+   z [flasher.meshcore.dev](https://flasher.meshcore.dev).
 3. Overte, že companion normálne nabehne a funguje ako doteraz.
 
 Companion bootloader sa spúšťa iba na požiadanie: **podržte tlačidlo DFU a stlačte RESET**.
@@ -85,7 +85,7 @@ bežný firmvér companionu.
 
 ## Krok 2: Výmena bootloadera na repeatri (cez Bluetooth, OTAFIX)
 
-1. V mobile otvorte **https://zephcore-sk.meshcore.dev**, vyberte dosku **repeatra** a cez **Stiahnuť** ▾ stiahnite:
+1. V mobile otvorte [zephcore-sk.meshcore.dev](https://zephcore-sk.meshcore.dev), vyberte dosku **repeatra** a cez **Stiahnuť** ▾ stiahnite:
    - zo sekcie **GDFU Slovakia bootloader**: `<doska>_repeater-…_868_s140_….zip`
      (napr. `wiscore_rak4631_board_repeater-2026.12.4-rc5-22dBm_868_s140_6.1.1.zip`),
    - zo sekcie **MeshCore to ZephCore migration**: `MeshCore_to_ZephCore_SoftDevice_v….zip`,
