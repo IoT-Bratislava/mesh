@@ -1,18 +1,23 @@
 # Prechod z OTAFIX na GDFU bootloader
 
-Návod pre repeatre na nRF52 (RAK4631, RAK3401, Seeed Xiao nRF52840, Sensecap Solar P1, Heltec T114, ProMicro nRF52840),
-ktoré dnes aktualizujete cez Bluetooth s OTAFIX bootloaderom
-(pozri [OTA pre nRF52 (Bluetooth)](https://mesh.om3kff.sk/settings.html#ota-pre-nrf52-bluetooth)).
+Na aktualizáciu stačí jeden **companion** na nRF52 (zoznam podporovaných dosiek je
+v [Čo budete potrebovať](#čo-budete-potrebovať)). Companion dostane **GDFU Companion bootloader**
+a repeater aktualizujete z oficiálnej **mobilnej aplikácie GDFU**.
+
+Ak máte samostatný **GDFU Updater** (napr. na flashovanie bez mobilu), pozri [alternatívny návod s GDFU Updaterom](migracia-otafix-na-gdfu-updater.sk.md).
+
+Návod platí pre repeatre na nRF52 (RAK4631, RAK3401, Seeed Xiao nRF52840, SenseCAP Solar P1,
+Heltec T114, ProMicro nRF52840), ktoré dnes aktualizujete cez Bluetooth s OTAFIX bootloaderom.
 
 ## Prečo GDFU
 
 OTAFIX aktualizuje cez **Bluetooth**, takže k repeatru musíte prísť na pár metrov.
 **GDFU** aktualizuje cez **LoRa rádio (GFSK)**, takže stačí sa k repeatru priblížiť
-na stovky metrov až jednotky kilometrov (pozri [Tipy pre väčší dosah](#tipy-pre-väčší-dosah)). Firmvér do repeatra posiela
-**GDFU Updater**: malá LoRa doska, ktorú ovládate z mobilu alebo počítača cez Bluetooth.
+na stovky metrov až jednotky kilometrov (pozri [Tipy pre väčší dosah](#tipy-pre-väčší-dosah)).
+Mobil sa cez Bluetooth pripojí na companion a ten posiela firmvér do repeatra cez rádio.
 
 **POZOR:** GDFU bootloader **nemá aktualizáciu cez Bluetooth**. Po prechode
-repeater aktualizujete **iba cez GDFU Updater** (alebo cez USB kábel).
+repeater aktualizujete **iba cez GDFU** (alebo cez USB kábel).
 
 **POZOR:** stock **MeshCore repeater** 1.19.0 a starší sa po `start ota` **neprepne do GDFU**,
 zapne namiesto toho Bluetooth. Podpora GDFU príde v nasledujúcej verzii MeshCore
@@ -23,123 +28,111 @@ po `start ota` hneď prepne do GDFU režimu. Výhody ZephCore oproti MeshCore:
 - hardvérové CAD (detekcia aktivity na kanáli),
 - vylepšenia stability.
 
-Tento návod preto rovno prechádza na ZephCore (kroky 2–4).
+Tento návod preto rovno prechádza na ZephCore (krok 3).
 
 ## Čo budete potrebovať
 
 - Repeater s **OTAFIX 2.1 alebo novším**. Overenie na diaľku: v aplikácii MeshCore
   sa prihláste na repeater a v záložke `Command Line` pošlite `get bootloader.ver`;
   odpoveď má obsahovať OTAFIX a verziu.
-- Aplikáciu **nRF DFU** v mobile (ako pri doterajších OTA aktualizáciách).
-- **Dosku pre GDFU Updater**, napr. Seeed Wio Tracker L1, RAK4631, Seeed Xiao nRF52840 + Wio-SX1262,
-  Xiao ESP32S3 + Wio-SX1262, Heltec V3, Heltec V4, Heltec T096, Heltec Wireless Stick Lite V3
-  (úplný zoznam je v [README](https://github.com/recrof/GDFU_updater#updater-boards)).
-- **Počítač s Chrome alebo Edge** (prvé nahratie firmvéru do updatera ide cez USB, Web Serial).
-- **Chrome na Androide alebo počítači** na správu updatera cez Bluetooth.
-  Firefox, Safari a **iPhone nemajú Web Bluetooth**, s nimi to nepôjde.
+- **Companion** s OTAFIX bootloaderom, pre ktorý existuje GDFU Companion bootloader:
 
-**Najprv si pripravte a vyskúšajte updater (krok 1 a 2), až potom meňte bootloader
-na repeatri (krok 3).** Výmena bootloadera cez rádio **zmaže aplikáciu** (MeshCore)
-a repeater potom čaká, kým mu ju nahráte cez GDFU. Bez funkčného updatera
-by ste museli ísť k repeatru s USB káblom.
+  | companion | súbor (`<doska>_companion-<verzia>_…`) |
+  |---|---|
+  | Heltec T114 | `heltec_t114`, `s140_6.1.1` |
+  | Heltec MeshNode T1 | `heltec_t1`, `s140_6.1.1` |
+  | LilyGo T-Echo | `lilygo_techo`, `s140_6.1.1` |
+  | Faketec / ProMicro nRF52840 | `promicro_nrf52840`, `s140_6.1.1` |
+  | Elecrow ThinkNode M1 | `thinknode_m1`, `s140_6.1.1` |
+  | RAK4631 | `wiscore_rak4631_board`, `s140_6.1.1` |
+  | RAK WisMesh Tag | `wismesh_tag`, `s140_6.1.1` |
+  | Seeed Wio Tracker L1 | `wio_tracker_l1`, `s140_7.3.0` |
+  | Seeed Xiao nRF52840 | `xiao_nrf52840_ble`, `s140_7.3.0` |
 
-## Krok 1: Nahratie firmvéru do GDFU Updatera
+  Na hardvéri je overený iba Heltec T114, ostatné sú zatiaľ iba skompilované.
+- Aplikáciu **nRF DFU** v mobile (na výmenu bootloaderov).
+- Aplikáciu **GDFU**:
+  [Android (Google Play)](https://play.google.com/store/apps/details?id=pt.meshcore.gdfu),
+  [iPhone (App Store)](https://apps.apple.com/app/gfsk-dfu-firmware-updater/id6837293282).
+- Flasher **https://zephcore-sk.meshcore.dev**: po výbere dosky odtiaľ všetko potrebné nahráte cez USB (**Nahrať!** ▾)
+  alebo stiahnete (**Stiahnuť** ▾). V ponuke sú sekcie **ZephCore firmware**,
+  **MeshCore to ZephCore migration** (MCtoZC), **OTAFIX bootloader** a **GDFU Slovakia bootloader**.
+  Flasher ponúka súbory iba pre vybranú dosku, takže správnu verziu MCtoZC (v6/v7)
+  a bootloadera vyberie sám.
 
-Toto spravíte raz, doma pri počítači.
+**Najprv si pripravte a vyskúšajte companion (krok 1), až potom meňte bootloader
+na repeatri (krok 2).** Výmena bootloadera **zmaže aplikáciu** a repeater potom čaká,
+kým mu ju nahráte cez GDFU. Bez funkčného companionu by ste museli ísť k repeatru s USB káblom.
 
-1. Otvorte webového klienta **https://recrof.github.io/GDFU_updater/** v Chrome alebo Edge na počítači.
-   Nič sa neinštaluje; ak chcete, môžete ho pridať ako aplikáciu (PWA) a funguje aj offline.
-2. Pripojte dosku updatera cez USB.
-3. Stlačte **Update updater**, vyberte svoju dosku a sériový port, stlačte **Flash newest**.
-   Klient stiahne posledné vydanie, overí ho, nahrá a dosku reštartuje.
-   Ak to nejde, pozri [Keď niečo nejde](#keď-niečo-nejde).
+## Krok 1: GDFU Companion bootloader na companion
 
-Zlyhanie pri aktualizácii nie je problém, môžete ju kedykoľvek zopakovať.
+1. Companion pripojte cez USB, otvorte **https://zephcore-sk.meshcore.dev** a vyberte svoj companion.
+   V ponuke pri **Nahrať!** ▾ zvoľte zo sekcie **GDFU Slovakia bootloader** súbor
+   `<doska>_companion-…_s140_….zip` a stlačte **Nahrať!**.
+   (Alebo ho stiahnite cez **Stiahnuť** ▾ a nahrajte ako pri bežnej OTA aktualizácii:
+   `start ota` / aplikácia nRF DFU, zariadenie `XXXXX_OTA`, `Upload`.)
+2. Výmena bootloadera **zmaže firmvér companionu**. Potom nahrajte
+   zo sekcie **ZephCore firmware** súbor `<doska>-companion-….zip` (do USB DFU sa companion
+   dostane aj dvojitým stlačením RESET). Ak chcete ostať na MeshCore, nahrajte ho
+   z **https://flasher.meshcore.dev**.
+3. Overte, že companion normálne nabehne a funguje ako doteraz.
 
-## Krok 2: Nastavenie updatera
+Companion bootloader sa spúšťa iba na požiadanie: **podržte tlačidlo DFU a stlačte RESET**.
+**Xiao nRF52840 a RAK4631** nemajú tlačidlo, ktoré by bootloader prečítal: tie prepnete
+príkazom `start ota` z firmvéru companionu.
+Companion sa potom v aplikácii GDFU ukáže ako `GDFU 0x<adresa>`. Obyčajný reset spustí
+bežný firmvér companionu.
 
-1. V webovom klientovi stlačte **Connect** a vyberte updater. V zozname sa ukáže
-   ako napr. `Wio Tracker L1 Updater`.
-2. Stlačte **Upload** a nahrajte dva `.zip` súbory pre váš repeater:
-   - **MCtoZC** z https://github.com/recrof/MCtoZC/releases.
-     **POZOR: MCtoZC má dve verzie** podľa SoftDevice v bootloaderi repeatra. Musí sedieť s verziou `s140` v názve
-     GDFU bootloadera pre vašu dosku (krok 3):
-     - `MeshCore_to_ZephCore_SoftDevice_v6.zip` pre s140 6.x (napr. RAK4631, Heltec T114, ProMicro),
-     - `MeshCore_to_ZephCore_SoftDevice_v7.zip` pre s140 7.x (napr. Xiao nRF52840, SenseCAP Solar).
+## Krok 2: Výmena bootloadera na repeatri (cez Bluetooth, OTAFIX)
 
-     Nahrajte `.zip` (súbory `.uf2` updater neprijme).
-   - **ZephCore repeater** zo **https://zephcore.meshcore.dev/**.
-
-   Tie repeater dostane po výmene bootloadera.
-
-## Krok 3: Výmena bootloadera na repeatri (cez Bluetooth, OTAFIX)
-
-1. Zo stránky [vydaní gdfu-bootloader](https://github.com/recrof/gdfu-bootloader/releases)
-   stiahnite `.zip` balík pre svoju dosku, s **`_s140_<verzia SoftDevice>.zip`** na konci, napr.
-   `sensecap_solar_p1_repeater-<verzia>-22dBm_868_s140_7.3.0.zip`.
-   Verzia SoftDevice v názve závisí od dosky.
-   - Doska musí presne sedieť (RAK4631 = `wiscore_rak4631_board`, RAK3401 = `wiscore_rak3401`,
-     Xiao = `xiao_nrf52840_ble`, Solar P1 = `sensecap_solar_p1`, T114 = `heltec_t114`,
-     ProMicro = `promicro_nrf52840`).
+1. V mobile otvorte **https://zephcore-sk.meshcore.dev**, vyberte dosku **repeatra** a cez **Stiahnuť** ▾ stiahnite:
+   - zo sekcie **GDFU Slovakia bootloader**: `<doska>_repeater-…_868_s140_….zip`
+     (napr. `wiscore_rak4631_board_repeater-2026.12.4-rc5-22dBm_868_s140_6.1.1.zip`),
+   - zo sekcie **MeshCore to ZephCore migration**: `MeshCore_to_ZephCore_SoftDevice_v….zip`,
+   - zo sekcie **ZephCore firmware**: `<doska>-repeater-….zip` (nie `.uf2`).
 2. V aplikácii MeshCore sa prihláste na repeater, v záložke `Command Line` pošlite
    `start ota` a počkajte na OK (prípadne zopakujte).
-3. Pod `File` zvoľte stiahnutý `.zip` balík s bootloaderom, vyberte zariadenie `XXXXX_OTA` a stlačte `Upload`.
-4. Počkajte na koniec. Nahráva sa SoftDevice aj bootloader, trvá to dlhšie ako bežná aktualizácia.
-   **Repeater počas toho nevypínajte.**
+3. V aplikácii nRF DFU pod `File` zvoľte stiahnutý `.zip` balík s bootloaderom,
+   vyberte zariadenie `XXXXX_OTA` a stlačte `Upload`.
+4. Počkajte na koniec. **Repeater počas toho nevypínajte.**
 
-Po dokončení **repeater nemá aplikáciu**: MeshCore je zmazaný a repeater ostane
-v GDFU bootloaderi a čaká na firmvér cez rádio. Na sieti sa neukáže, kým nespravíte krok 4.
+Po dokončení **repeater nemá aplikáciu**: ostane v GDFU bootloaderi a čaká na firmvér
+cez rádio. Na sieti sa neukáže, kým nespravíte krok 3.
 
-## Krok 4: Nahratie ZephCore cez GDFU
+## Krok 3: Nahratie firmvéru do repeatra cez aplikáciu GDFU
 
-1. Updater zapnite v dosahu repeatra (na prvý raz pokojne pár metrov od neho).
-2. Vo webovom klientovi stlačte **Scan**. Repeater sa ukáže ako `GDFU <doska> <ID>`,
-   napr. `GDFU wiscore_rak4631_board 1A2B3C4D`, so silou signálu.
-   - Ak sa neukáže nič, pozri [Keď niečo nejde](#keď-niečo-nejde).
-3. Vyberte repeater a súbor **MCtoZC** a spustite flash.
+1. Companion spustite v GDFU režime v dosahu repeatra
+   (na prvý raz pokojne pár metrov od neho).
+2. Otvorte aplikáciu GDFU a pripojte sa na companion `GDFU 0x…`.
+3. Skontrolujte pásmo: **864,1 MHz (868)**, predvolené v tomto vydaní. Musí sedieť s pásmom bootloadera na repeatri.
+4. Vyberte nájdený repeater, cez **Import zip** zvoľte stiahnutý **MCtoZC** a spustite aktualizáciu.
    Po dokončení repeater opäť čaká v GDFU režime.
-4. Rovnako nahrajte súbor **ZephCore repeater**.
-5. Priebeh vidíte v banneri (cca 1–2 minúty na súbor).
-6. Po dokončení sa repeater reštartuje do ZephCore. Overte, že sa ukáže na sieti a že sa naň viete prihlásiť.
+5. Rovnako nahrajte **ZephCore repeater**: vyberte ho zo zoznamu firmvérov v aplikácii (zdroj **ZephCore**,
+   repeater pre vašu dosku), alebo cez **Import zip** zvoľte stiahnutý `<doska>-repeater-….zip`. Aplikácia upozorní, ak balík nesedí s doskou alebo pásmom repeatra.
+   Companion držte pri sebe, kým sa repeater nereštartuje.
+6. Overte, že sa repeater ukáže na sieti a že sa naň viete prihlásiť.
    V `Command Line` pošlite `get bootloader.ver`: odpoveď má začínať `gdfu-` a verziou.
+7. Companion resetujte, aby nabehol do bežného firmvéru.
 
 ## Ďalšie aktualizácie
 
-Odteraz každá aktualizácia repeatra vyzerá takto:
-
-1. Nahrajte nový ZephCore `.zip` do GDFU Updatera (webový klient, **Upload**).
-2. Na repeatri pošlite `start ota` (MeshCore app, `Command Line`). ZephCore prejde do GDFU režimu.
+1. Na repeatri pošlite `start ota` (MeshCore app, `Command Line`). ZephCore prejde do GDFU režimu.
    Ak do 10 minút nezačnete flashovať, repeater sa sám vráti do ZephCore.
-3. Prineste updater do rádiového dosahu a spustite **Flash** / **Scan**.
-
-Flashovať sa dá aj bez mobilu:
-
-- **Updater s displejom** (Wio Tracker L1, Heltec V3/V4, Heltec T096): na doske vyberte repeater,
-  potom súbor, potvrďte a priebeh sledujte na displeji
-  (Heltec: krátke stlačenie = ďalej, dlhšie podržanie = potvrdiť).
-- **Automaticky:** v Config nastavte `auto_flash=1` a `ble_firmware_mapping`.
-  Updater potom po zapnutí sám čaká na cieľ a naflashuje ho.
+2. Companion prepnite do GDFU režimu (DFU + RESET, Xiao/RAK4631: `start ota`), v aplikácii GDFU vyberte repeater a nový firmvér.
+3. Po aktualizácii companion resetujte.
 
 ## Keď niečo nejde
 
-- **„no target found“**: zlé pásmo (`gdfu_profile`), cieľ mimo dosahu, slabý signál pod `min_rssi`,
-  alebo `ble_firmware_mapping` neobsahuje pravidlo pre meno cieľa. **Scan** tieto prípady rozlíši.
-- **Nahratie firmvéru do updatera (krok 1) nejde:**
-  - **nRF52 dosky** (Wio Tracker L1, RAK4631, Xiao nRF52840): dvakrát stlačte RESET
-    a na USB disk, ktorý sa objaví, skopírujte `merged.uf2`
-    z [posledného vydania](https://github.com/recrof/GDFU_updater/releases).
-  - **ESP32-S3 dosky** (Xiao ESP32S3, Heltec): držte **BOOT** (Heltec: **PRG**),
-    stlačte RESET, pustite BOOT a skúste znova.
-- **Log** v klientovi číta logy updatera, **Watch log** ich ukazuje naživo.
+- **Repeater sa v aplikácii neukáže:** zlé pásmo, repeater nie je v GDFU režime, alebo je mimo dosahu.
+- **Companion sa v aplikácii neukáže:** nie je v GDFU režime (podržte DFU a stlačte RESET; Xiao/RAK4631: `start ota`).
 - **Návrat na OTAFIX** ide cez USB (dvakrát RESET, skopírovať OTAFIX `.uf2`),
   alebo cez GDFU nahratím OTAFIX bootloadera. Po ňom repeater stratí rádiovú aktualizáciu (GFSK).
-- Úplný opis updatera (anglicky): [README](https://github.com/recrof/GDFU_updater#readme).
+- Rádiový prenos nie je šifrovaný ani overovaný: kým sa repeater nereštartuje, zostaňte pri ňom.
+- Viac o GDFU: [meshcore.pt/en/projects/gdfu](https://www.meshcore.pt/en/projects/gdfu).
 
 ## Tipy pre väčší dosah
 
-- **Vyšší vysielací výkon:** v **Config** zvýšte `gdfu_tx_power` (10–22 dBm, predvolene 10).
-  Repeater dostane pokyn vysielať rovnakým výkonom. Dodržte limity povolené pre vaše pásmo.
-- **Smerová anténa:** na updater pripojte yagi alebo inú anténu s vysokým ziskom
+- **Vysielací výkon:** toto vydanie vysiela predvolene na **22 dBm** (maximum SX1262). V aplikácii GDFU ho môžete
+  znížiť (10–22 dBm). Dodržte limity povolené pre vaše pásmo.
+- **Smerová anténa:** na companion pripojte yagi alebo inú anténu s vysokým ziskom
   a nasmerujte ju na repeater.
-- **Updater so zosilňovačom a LNA:** dosky s rádiovým front-endom (napr. Heltec V4, Heltec T096)
-  vysielajú silnejšie a vďaka LNA lepšie počujú aj slabú odpoveď repeatra.

@@ -119,6 +119,23 @@ Medzi tieto zariadenia patrí napríklad: Heltec v3, v4, WSL3, Seeed Studio Xiao
 8. V rámci formulára kliknite na výber súboru a nájdite stiahnutý súbor z kroku č.1 a potvrďte.
 9. Po aktualizácii by sa malo zariadenie automaticky reštartovať
 
+## Aktualizácie firmware cez GDFU (a migrácia na ZephCore)
+
+GDFU je bootloader pre nRF52 repeatre, ktorý prijíma firmware cez LoRa rádio namiesto Bluetooth. Stačí na to mobil s aplikáciou GDFU a companion na nRF52.
+
+Výhody GDFU:
+- repeater aktualizujete zo stoviek metrov až jednotiek kilometrov, nemusíte prísť až k nemu
+
+Výhody firmware ZephCore oproti MeshCore:
+- po `start ota` sa hneď prepne do GDFU režimu (MeshCore 1.19.0 a starší to nevie)
+- dlhšia výdrž batérie
+- hardvérové CAD (detekcia aktivity na kanáli)
+- vylepšenia stability
+
+**POZOR:** po prechode na GDFU už repeater neaktualizujete cez Bluetooth, iba cez GDFU alebo USB kábel.
+
+Na migráciu na diaľku potrebujete na repeatri OTAFIX 2.1 alebo novší. Celý postup: [Prechod z OTAFIX na GDFU bootloader](./migracia-otafix-na-gdfu.sk.md).
+
 ## Plánovanie – Pokrytie – Pomôcky
 
 Okrem premerania zarušenia spektra nám pri plánovaní vhodného umiestnenia repeatera pomáhajú aj nástroje priamo v aplikácii (v podmenu **Tools**).
