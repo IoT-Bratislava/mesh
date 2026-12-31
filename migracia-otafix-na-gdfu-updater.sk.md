@@ -37,6 +37,10 @@ Tento návod preto rovno prechádza na ZephCore (kroky 2–4).
 - **Dosku pre GDFU Updater**, napr. Seeed Wio Tracker L1, RAK4631, Seeed Xiao nRF52840 + Wio-SX1262,
   Xiao ESP32S3 + Wio-SX1262, Heltec V3, Heltec V4, Heltec T096, Heltec Wireless Stick Lite V3
   (úplný zoznam je v [README](https://github.com/recrof/GDFU_updater#updater-boards)).
+- Flasher [zephcore-sk.meshcore.dev](https://zephcore-sk.meshcore.dev): po výbere dosky repeatra odtiaľ stiahnete (**Stiahnuť** ▾) všetko potrebné
+  zo sekcií **GDFU Slovakia bootloader**, **MeshCore to ZephCore migration** (MCtoZC)
+  a **ZephCore firmware**. Flasher ponúka súbory iba pre vybranú dosku, takže správnu verziu
+  MCtoZC (v6/v7) a bootloadera vyberie sám.
 - **Počítač s Chrome alebo Edge** (prvé nahratie firmvéru do updatera ide cez USB, Web Serial).
 - **Chrome na Androide alebo počítači** na správu updatera cez Bluetooth.
   Firefox, Safari a **iPhone nemajú Web Bluetooth**, s nimi to nepôjde.
@@ -50,7 +54,7 @@ by ste museli ísť k repeatru s USB káblom.
 
 Toto spravíte raz, doma pri počítači.
 
-1. Otvorte webového klienta **https://recrof.github.io/GDFU_updater/** v Chrome alebo Edge na počítači.
+1. Otvorte webového klienta [recrof.github.io/GDFU_updater](https://recrof.github.io/GDFU_updater/) v Chrome alebo Edge na počítači.
    Nič sa neinštaluje; ak chcete, môžete ho pridať ako aplikáciu (PWA) a funguje aj offline.
 2. Pripojte dosku updatera cez USB.
 3. Stlačte **Update updater**, vyberte svoju dosku a sériový port, stlačte **Flash newest**.
@@ -63,30 +67,21 @@ Zlyhanie pri aktualizácii nie je problém, môžete ju kedykoľvek zopakovať.
 
 1. V webovom klientovi stlačte **Connect** a vyberte updater. V zozname sa ukáže
    ako napr. `Wio Tracker L1 Updater`.
-2. Stlačte **Upload** a nahrajte dva `.zip` súbory pre váš repeater:
-   - **MCtoZC** z https://github.com/recrof/MCtoZC/releases.
-     **POZOR: MCtoZC má dve verzie** podľa SoftDevice v bootloaderi repeatra. Musí sedieť s verziou `s140` v názve
-     GDFU bootloadera pre vašu dosku (krok 3):
-     - `MeshCore_to_ZephCore_SoftDevice_v6.zip` pre s140 6.x (napr. RAK4631, Heltec T114, ProMicro),
-     - `MeshCore_to_ZephCore_SoftDevice_v7.zip` pre s140 7.x (napr. Xiao nRF52840, SenseCAP Solar).
-
-     Nahrajte `.zip` (súbory `.uf2` updater neprijme).
-   - **ZephCore repeater** zo **https://zephcore.meshcore.dev/**.
+2. Vo flasheri [zephcore-sk.meshcore.dev](https://zephcore-sk.meshcore.dev) vyberte dosku **repeatra** a cez **Stiahnuť** ▾ stiahnite:
+   - zo sekcie **MeshCore to ZephCore migration**: `MeshCore_to_ZephCore_SoftDevice_v….zip`,
+   - zo sekcie **ZephCore firmware**: `<doska>-repeater-….zip` (nie `.uf2`, updater ho neprijme).
+3. Vo webovom klientovi stlačte **Upload** a nahrajte oba `.zip` súbory.
 
    Tie repeater dostane po výmene bootloadera.
 
 ## Krok 3: Výmena bootloadera na repeatri (cez Bluetooth, OTAFIX)
 
-1. Zo stránky [vydaní gdfu-bootloader](https://github.com/recrof/gdfu-bootloader/releases)
-   stiahnite `.zip` balík pre svoju dosku, s **`_s140_<verzia SoftDevice>.zip`** na konci, napr.
-   `sensecap_solar_p1_repeater-<verzia>-22dBm_868_s140_7.3.0.zip`.
-   Verzia SoftDevice v názve závisí od dosky.
-   - Doska musí presne sedieť (RAK4631 = `wiscore_rak4631_board`, RAK3401 = `wiscore_rak3401`,
-     Xiao = `xiao_nrf52840_ble`, Solar P1 = `sensecap_solar_p1`, T114 = `heltec_t114`,
-     ProMicro = `promicro_nrf52840`).
+1. V mobile otvorte [zephcore-sk.meshcore.dev](https://zephcore-sk.meshcore.dev), vyberte dosku repeatra a cez **Stiahnuť** ▾ stiahnite
+   zo sekcie **GDFU Slovakia bootloader** súbor `<doska>_repeater-…_868_s140_….zip`
+   (napr. `wiscore_rak4631_board_repeater-2026.12.4-rc5-22dBm_868_s140_6.1.1.zip`).
 2. V aplikácii MeshCore sa prihláste na repeater, v záložke `Command Line` pošlite
    `start ota` a počkajte na OK (prípadne zopakujte).
-3. Pod `File` zvoľte stiahnutý `.zip` balík s bootloaderom, vyberte zariadenie `XXXXX_OTA` a stlačte `Upload`.
+3. V aplikácii nRF DFU pod `File` zvoľte stiahnutý `.zip` balík s bootloaderom, vyberte zariadenie `XXXXX_OTA` a stlačte `Upload`.
 4. Počkajte na koniec. Nahráva sa SoftDevice aj bootloader, trvá to dlhšie ako bežná aktualizácia.
    **Repeater počas toho nevypínajte.**
 
